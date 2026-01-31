@@ -10,22 +10,21 @@ const ProjectModal = ({ projectId, onClose }) => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetchProject();
+        const fetchProject = async () => {
+            try {
+                setLoading(true);
+                const response = await projectService.getProjectById(projectId);
+                setProject(response.data.data);
+                setCurrentImageIndex(0);
+            } catch (err) {
+                setError('Failed to load project details');
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        if (projectId) fetchProject();
     }, [projectId]);
-
-    const fetchProject = async () => {
-        try {
-            setLoading(true);
-            const response = await projectService.getProjectById(projectId);
-            setProject(response.data.data);
-            setCurrentImageIndex(0);
-        } catch (err) {
-            setError('Failed to load project details');
-            console.error(err);
-        } finally {
-            setLoading(false);
-        }
-    };
 
     const handlePrevImage = () => {
         if (project?.galleryImageUrls?.length > 0) {

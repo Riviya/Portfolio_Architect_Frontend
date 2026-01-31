@@ -3,7 +3,6 @@ import { contactService } from '../../services/api';
 import './ContactManagement.css';
 
 const ContactManagement = () => {
-    const [contactData, setContactData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
@@ -24,7 +23,6 @@ const ContactManagement = () => {
             setLoading(true);
             const response = await contactService.getContact();
             const data = response.data.data;
-            setContactData(data);
             setFormData({
                 email: data.email || '',
                 instagram: data.instagram || '',

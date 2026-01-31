@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { FaSignOutAlt, FaUser, FaImages, FaPhone } from 'react-icons/fa';
 import { logout } from '../../utils/auth';
 import ProfileManagement from '../ProfileManagement/ProfileManagement';
@@ -9,7 +8,6 @@ import './Dashboard.css';
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('profile');
-    const navigate = useNavigate();
 
     const handleLogout = () => {
         logout();
