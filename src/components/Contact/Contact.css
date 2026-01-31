@@ -1,0 +1,122 @@
+.contact {
+    padding: 5rem 2rem;
+    background: var(--bg-surface);
+    transition: background 0.3s ease;
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 1rem 0;
+    transition: color 0.3s ease;
+}
+
+.contact-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-sage));
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.contact-content {
+    text-align: center;
+}
+
+.contact-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 0 0 2rem 0;
+    transition: color 0.3s ease;
+}
+
+.contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.contact-icon {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-icon:hover {
+    transform: scale(1.15);
+    color: var(--accent-sage);
+}
+
+.contact-loading,
+.contact-error {
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.contact-error {
+    color: #d32f2f;
+}
+
+/* Dark Mode */
+body.dark-mode .contact {
+    background: var(--bg-surface-dark);
+}
+
+body.dark-mode .contact-title {
+    color: var(--text-primary-dark);
+}
+
+body.dark-mode .contact-description {
+    color: var(--text-secondary-dark);
+}
+
+body.dark-mode .contact-icon {
+    color: var(--accent-gold-dark);
+}
+
+body.dark-mode .contact-icon:hover {
+    color: var(--accent-sage);
+}
+
+body.dark-mode .contact-loading,
+body.dark-mode .contact-error {
+    color: var(--text-secondary-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact {
+        padding: 3rem 1rem;
+    }
+
+    .contact-title {
+        font-size: 2rem;
+    }
+
+    .contact-icons {
+        gap: 2rem;
+    }
+
+    .contact-icon {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,31 @@
+.footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-light);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.5rem 0;
+}
+
+.footer-credits {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+    opacity: 0.7;
+}
+
+/* Dark Mode */
+body.dark-mode .footer {
+    background: var(--bg-surface-dark);
+    border-top-color: var(--border-dark);
+}
+
+body.dark-mode .footer-text,
+body.dark-mode .footer-credits {
+    color: var(--text-secondary-dark);
+}
